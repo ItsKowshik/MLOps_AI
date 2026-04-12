@@ -1,0 +1,6 @@
+outs:
+- md5: 225a7d494d4d606bd6034ca84e0f3c7d.dir
+  size: 32402383
+  nfiles: 1300
+  hash: md5
+  path: casting_512x512
