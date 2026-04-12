@@ -1,0 +1,6 @@
+outs:
+- md5: f58f443af7b7ebc121b966da2eb565ca.dir
+  size: 19909371
+  nfiles: 1300
+  hash: md5
+  path: processed
