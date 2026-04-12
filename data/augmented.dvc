@@ -1,0 +1,6 @@
+outs:
+- md5: e6fba86d6fbd636420c7b92f3498673d.dir
+  size: 59499746
+  nfiles: 3900
+  hash: md5
+  path: augmented
