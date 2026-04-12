@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+streamlit
+torch
+torchvision
+mlflow
+dvc[all]
+apache-airflow
+prometheus-client
+pytest
+black
+flake8
