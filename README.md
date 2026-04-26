@@ -1,5 +1,5 @@
 
-# DA5402 - FInal Project
+# DA5402 - Final Project
 ## Kowshik Arko Dey(ID25M803)
 
 # Overview
@@ -63,6 +63,67 @@ To run this project locally, ensure you have the following installed:
 
 -   *Note: Ensure Port 8000, 8080, 8501, 5000, and 3000 are available on
     your host machine.*
+
+
+# Reproducing the Project (Ground-Up Setup)
+
+Because raw data and heavy model binaries are excluded from this
+repository, follow these exact steps to rebuild the pipeline from a
+fresh clone.
+
+## Step 1: Clone and Environment Setup
+
+Clone the repository and set up a local Python environment to run the
+training scripts.
+
+``` {.bash language="bash"}
+git clone <your-repository-url>
+cd Pipeline_Project
+
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
+
+# Install required local dependencies
+pip install -r requirements_api.txt
+```
+
+## Step 2: Data Preparation 
+
+Since the dataset is ignored in Git, you must manually supply the
+training images.
+
+1.  Create the data directory:
+    `mkdir -p data/augmented/casting_512x512/ok/` and `.../def_front/`
+
+2.  Place your industrial casting images into the respective `ok` and
+    `defective` folders inside the `data/` directory so the training
+    script can access them.
+
+## Step 3: Model Training & Automated Packaging
+
+**CRITICAL:** Do not start the Docker containers yet. TorchServe expects
+a `.mar` file to exist in the `api/model_store/` directory, which
+currently does not exist.
+
+Run the training script to initiate the automated ML lifecycle. This
+script will train the CNN, track the experiment in MLflow, and
+automatically execute `deploy.py` to generate the `defect_model.mar`
+archive.
+
+``` {.bash language="bash"}
+python experiments/scripts/train.py
+```
+
+## Step 4: Launch the Microservices Infrastructure
+
+Once the `.mar` file is successfully compiled in the `model_store/`, you
+can launch the fully decoupled production stack.
+
+``` {.bash language="bash"}
+docker compose up -d --build
+```
+
 
 # Quick Start Guide
 
