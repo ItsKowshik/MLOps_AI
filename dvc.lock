@@ -46,22 +46,22 @@ stages:
       nfiles: 3900
     - path: experiments/scripts/train.py
       hash: md5
-      md5: 99328430cbe70447bebdb12752ba0e85
-      size: 7534
+      md5: 2a36bd9f65b9362a8fe5ae480e7e4b3c
+      size: 8059
     outs:
     - path: outputs/confusion_matrix.png
       hash: md5
-      md5: a6a9cc3179d613e56396be3f2d5caa5a
-      size: 22314
+      md5: 1b033342ec531df63fe1da73de078fa1
+      size: 21938
     - path: outputs/model_summary.txt
       hash: md5
       md5: cab78a5d4bdf5239b67f108330825a74
       size: 608
     - path: outputs/model_weights.pkl
       hash: md5
-      md5: 8e9a345b9be3f64b9246da5345f4e395
+      md5: 31c3785080fbbe04effd7905610109b5
       size: 51406049
     - path: outputs/prediction_plot.png
       hash: md5
-      md5: a48408212ff792ecedbb7b2384a63db1
-      size: 288196
+      md5: 192bb1a3d50ee0e83cf9d2eaa44eb93b
+      size: 299468
