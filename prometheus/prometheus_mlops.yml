@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s # How often to check the API
+
+scrape_configs:
+  - job_name: "defect_detection_api"
+    static_configs:
+      - targets: ["localhost:8000"] # Pointing to your FastAPI app

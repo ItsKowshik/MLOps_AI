@@ -1,0 +1,19 @@
+name: defect-detection-env
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.13.12
+  - pip
+  - pip:
+    - torch
+    - torchvision
+    - mlflow
+    - matplotlib
+    - seaborn
+    - scikit-learn
+    - torchserve
+    - torch-model-archiver
+    - python-multipart
+    - requests
+    - prometheus-fastapi-instrumentator

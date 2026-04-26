@@ -1,0 +1,27 @@
+stages:
+  preprocess:
+    cmd: python airflow/dags/preprocess.py
+    deps:
+      - airflow/dags/preprocess.py
+      - data/raw/casting_512x512
+    outs:
+      - data/processed
+
+  augment:
+    cmd: python airflow/dags/augment.py
+    deps:
+      - airflow/dags/augment.py
+      - data/processed
+    outs:
+      - data/augmented
+
+  train_model:
+    cmd: python experiments/scripts/train.py
+    deps:
+      - experiments/scripts/train.py
+      - data/augmented
+    outs:
+      - outputs/model_weights.pkl
+      - outputs/confusion_matrix.png
+      - outputs/prediction_plot.png
+      - outputs/model_summary.txt

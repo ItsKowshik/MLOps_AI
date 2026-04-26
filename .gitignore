@@ -1,5 +1,53 @@
+# Python / Environment
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+*$py.class
+*.so
 .env
-.dvc/config.local
+.venv/
+venv/
+ENV/
+.idea/
+.vscode/
+.DS_Store
+
+# Data (Ignore all data except maybe a small sample folder if you make one)
+data/*
+!data/sample_test_images/
+
+# Model Weights & Archives (DO NOT PUSH THESE TO GITHUB)
+model_store/*.mar
+*.pth
+*.pt
+*.pkl
+*.h5
+outputs/
+
+# MLflow Tracking Data
+mlruns/
+mlruns.db
+
+# Legacy Airflow Artifacts
+airflow.db
+logs/
+airflow-webserver.pid
+standalone_admin_password.txt
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+
+# Heavy Binaries and Installers
+*.deb
+prometheus/prometheus
+prometheus/promtool
+prometheus/data/
+
+# Databases
+*.db
+mlflow.db
+
+# Model Archives
+*.mar
+api/model_store/

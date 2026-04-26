@@ -1,0 +1,13 @@
+FROM python:3.9-slim
+WORKDIR /app
+RUN pip install mlflow
+EXPOSE 5000
+
+# The key is setting --default-artifact-root to mlflow-artifacts:/
+CMD ["mlflow", "server", \
+     "--host", "0.0.0.0", \
+     "--port", "5000", \
+     "--backend-store-uri", "sqlite:///mlruns.db", \
+     "--default-artifact-root", "mlflow-artifacts:/", \
+     "--artifacts-destination", "/app/mlruns", \
+     "--serve-artifacts"]

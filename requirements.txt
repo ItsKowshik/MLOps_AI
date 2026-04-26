@@ -10,3 +10,8 @@ prometheus-client
 pytest
 black
 flake8
+albumentations
+torchserve
+torch-model-archiver
+python-multipart
+requests

@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # 1. The Inference Engine (TorchServe)
+  torchserve:
+    image: pytorch/torchserve:latest-cpu
+    ports:
+      - "8080:8080" # Inference API
+      - "8081:8081" # Management API
+      - "8082:8082" # Metrics API
+    volumes:
+      - ./api/model_store:/home/model-server/model-store
+      - ./config.properties:/home/model-server/config.properties
+    command: torchserve --start --model-store /home/model-server/model-store --models defect_model=defect_model.mar --ts-config /home/model-server/config.properties --foreground
+
+  # 2. The API Gateway (FastAPI)
+  fastapi-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000" # FastAPI endpoints (/predict, /metrics, /docs)
+    depends_on:
+      - torchserve
+
+  # 3. The Streamlit UI
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8501:8501" # Streamlit Dashboard
+    depends_on:
+      - fastapi-gateway
+
+  # 4. The Metrics Scraper (Prometheus)
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090" # Prometheus UI
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - fastapi-gateway
+
+  # 5. The Visualization Dashboard (Grafana)
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  # 6. Experiment Tracking (MLflow)
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    container_name: mlflow  
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    working_dir: /app
+
+
+volumes:
+  grafana_data:

@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+requests
+prometheus-fastapi-instrumentator
+pillow
+numpy
