@@ -1,4 +1,4 @@
 [core]
     remote = myremote
 ['remote "myremote"']
-    url = /media/kad/New Volume1/MFDS
+    url = /media/kad/New_Volume1/MFDS
