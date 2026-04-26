@@ -181,3 +181,10 @@ constraints and architectural requirements of this pipeline.
 This project was developed as a demonstration of advanced MLOps
 methodologies, focusing on on-premise hardware constraints and
 event-driven automation architectures.
+
+
+# Documentation & Reports
+The documentation and reports and architectural diagrams are all in documents/ directory
+
+# Artifacts
+The scrreenshots and artifcats are in the artifacts are all in artifacts/ directory
