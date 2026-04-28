@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 import argparse
+import pandas as pd
 
 # Set matplotlib to non-interactive mode for headless environments
 plt.switch_backend('agg')
@@ -92,6 +93,42 @@ def generate_artifacts(y_true, y_pred, classes, model, sample_images, sample_pre
         f.write(str(model))
     mlflow.log_artifact(summary_path)
 
+
+def generate_eda_metadata(dataset, output_path="outputs/eda_summary.csv"):
+    """Extracts lightweight metadata from a subset of the dataset for the EDA dashboard."""
+    logging.info("Generating EDA metadata for frontend dashboard...")
+    data = []
+
+    # Sample up to 1000 images to keep the frontend fast
+    sample_size = min(len(dataset), 1000)
+
+    # Determine classes mapping safely depending on how dataset is loaded
+    if hasattr(dataset, 'dataset') and hasattr(dataset.dataset, 'classes'):
+        classes = dataset.dataset.classes
+    elif hasattr(dataset, 'classes'):
+        classes = dataset.classes
+    else:
+        classes = {0: "defective", 1: "ok"} # Fallback based on your index_to_name.json
+
+    for i in range(sample_size):
+        img_tensor, label_idx = dataset[i]
+
+        # Calculate brightness (mean pixel value across channels)
+        mean_brightness = img_tensor.mean().item()
+
+        # Map index to string label
+        class_name = classes[label_idx] if isinstance(classes, list) else classes.get(label_idx, str(label_idx))
+
+        data.append({
+            "class_label": class_name,
+            "mean_brightness": mean_brightness
+        })
+
+    df = pd.DataFrame(data)
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    df.to_csv(output_path, index=False)
+    logging.info(f"EDA metadata saved to {output_path}")
+
 def train(args):
     mlflow.set_experiment("Industrial_Defect_Detection")
     
@@ -117,7 +154,8 @@ def train(args):
 
         train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
         val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False)
-
+        # ... inside your train(args) function, right after loading the dataset ...
+        generate_eda_metadata(train_ds, output_path="outputs/eda_summary.csv")
         model = SimpleCNN()
         criterion = nn.CrossEntropyLoss()
         optimizer = optim.Adam(model.parameters(), lr=args.lr)
