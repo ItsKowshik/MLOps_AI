@@ -65,6 +65,132 @@ To run this project locally, ensure you have the following installed:
     your host machine.*
 
 
+---
+
+## Key Features
+- **Decoupled Architecture:** Strict separation between the Streamlit Frontend, FastAPI Gateway, and TorchServe Inference Engine.
+- **Automated CI/CD:** Zero-touch deployment using DVC for data versioning and a custom `deploy.py` orchestrator for hot-swapping PyTorch weights.
+- **Proactive SRE Observability:** Integrated Prometheus Alertmanager to monitor SRE "Golden Signals" (Traffic, Latency, Errors) and dispatch SMTP email notifications for silent failures.
+- **Integrated Data Analytics:** Built-in Exploratory Data Analysis (EDA) dashboard to monitor training class imbalances and environmental data drift (brightness distributions).
+
+---
+
+## Quick Start & Setup
+
+### 1. Pre-requisites (Alerting Configuration)
+To enable automated email alerts for system crashes, you must configure a sender email.
+1. Open `alertmanager.yml`.
+2. Replace the placeholder SMTP credentials with your actual Gmail address and a **16-character Google App Password**.
+3. Replace the `to:` field with the email address where you wish to receive incident reports.
+
+### 2. Bootstrapping the System
+Start the entire infrastructure in detached mode:
+```bash
+docker compose up -d --build
+```
+### 3. Generating the Baseline Data (Required for EDA)
+Before accessing the UI, run a single training epoch. This generates the model_weights.pkl for MLflow and the eda_summary.csv required by the frontend dashboard.
+```python
+python experiments/scripts/train.py --epochs 1
+```
+
+## Architecture & Ports
+
+The system runs entirely via `docker-compose` on the following microservices:
+* **Streamlit UI (Port 8501):** The operator-facing frontend (Live Inference & EDA Dashboard).
+* **FastAPI Gateway (Port 8000):** The REST API reverse proxy and routing layer.
+* **TorchServe Engine (Ports 8080/8081/8082):** The PyTorch inference engine (8080=Inference, 8081=Management, 8082=Metrics).
+* **MLflow Tracking (Port 5000):** Centralized experiment and artifact tracking.
+* **Prometheus (Port 9090):** Time-series metric scraper.
+* **Grafana (Port 3000):** Real-time observability dashboard.
+* **Alertmanager (Port 9093):** Proactive incident routing and SMTP notification engine.
+
+
+## Using the Application (Streamlit UI)
+Navigate to http://localhost:8501. The UI utilizes a dual-tab architecture:
+
+- Tab 1:  Live Inference: The primary operator tool. Upload a .jpg or .png of a factory casting to receive an immediate OK or DEFECTIVE prediction along with model confidence scores.
+
+- Tab 2:  Exploratory Data Analysis: The engineering dashboard. Displays baseline dataset metadata, including class distribution (to verify balanced training) and pixel brightness distribution (to establish a baseline for environmental data drift detection).
+
+## SRE Observability & Testing Alerts
+
+This project implements **Site Reliability Engineering (SRE)** principles.  
+Rather than passively watching Grafana (`http://localhost:3000`), the system:
+
+- 🔍 Actively monitors for failures  
+- 📩 Dispatches alerts via **Alertmanager**
+
+You can manually trigger these alerts to test the system's robustness.
+
+---
+
+## Test 1: Service Down (Catastrophic Crash)
+
+Simulate an **Out-Of-Memory (OOM)** error or container crash:
+```bash
+    docker stop pipeline_project-torchserve-1
+```
+### Expected Behavior
+
+- Open **Prometheus Alerts** → `http://localhost:9090/alerts`
+- Within ~60 seconds:
+  - `ServiceDown` alert turns  **FIRING**
+-  A **critical system outage email** is sent to your inbox
+
+###  Recovery
+```bash
+    docker start pipeline_project-torchserve-1  
+```
+---
+
+## Test 2: High Error Velocity (Silent Failures)
+
+Simulate corrupted data causing internal model crashes:
+
+### Steps
+
+1. Open **FastAPI Swagger UI** → `http://localhost:8000/docs`
+2. Rapidly spam the `/predict` endpoint with:
+   - Invalid file types (e.g., `.pdf`)
+   - Corrupted input files  
+   - Duration: ~60 seconds
+
+### Expected Behavior
+
+- HTTP `400/500` errors exceed threshold:
+  
+      > 0.1 errors/sec
+
+-  Alertmanager triggers:
+  - `HighErrorVelocity` alert
+  - 📧 Notification sent to engineering team
+
+---
+
+## Test 3: Automated Pipeline Deployment (CI/CD)
+
+Test the deployment orchestrator:
+
+### Steps
+
+1. Ensure the system is running  
+2. Execute:
+    ```python
+    python deploy.py
+    ```
+###  Expected Behavior
+
+The script will:
+
+- Fetch latest model weights from **MLflow**
+- Package a new `.mar` file
+- Seamlessly restart the **TorchServe container**
+- Use Docker Daemon directly (no manual `docker-compose` required)
+
+---
+
+
 # Reproducing the Project (Ground-Up Setup)
 
 Because raw data and heavy model binaries are excluded from this
@@ -124,39 +250,8 @@ can launch the fully decoupled production stack.
 docker compose up -d --build
 ```
 
+---
 
-# Quick Start Guide
-
-## 1. Train the Model 
-
-Begin by executing the training script. This script will train the
-model, log the run to MLflow, and automatically trigger the `deploy.py`
-script to package the weights into the `model_store`.
-
-``` {.bash language="bash"}
-python experiments/scripts/train.py
-```
-
-## 2. Launch the Infrastructure 
-
-Once the `.mar` file is generated, launch the entire microservices stack
-using Docker:
-
-``` {.bash language="bash"}
-docker compose up -d
-```
-
-## 3. Access the Services 
-
-Navigate to the following URLs in your browser:
-
--   **Frontend UI (Streamlit):** <http://localhost:8501>
-
--   **Experiment Tracking (MLflow):** <http://localhost:5000>
-
--   **API Gateway Docs (FastAPI):** <http://localhost:8000/docs>
-
--   **System Monitoring (Grafana):** <http://localhost:3000>
 
 # Codebase Visualization 
 
@@ -167,6 +262,8 @@ explore the node relationships between the `SimpleCNN` architecture, the
 `GRAPH_REPORT.md` for automated community detection and code clustering
 insights.
 
+---
+
 # AI Assistance Disclosure 
 
 Generative AI (Google Gemini) was utilized during the development of
@@ -176,15 +273,20 @@ deployment orchestration logic. All AI-generated suggestions were
 carefully reviewed, tested, and modified to fit the specific hardware
 constraints and architectural requirements of this pipeline.
 
+---
+
 # License & Acknowledgements 
 
 This project was developed as a demonstration of advanced MLOps
 methodologies, focusing on on-premise hardware constraints and
 event-driven automation architectures.
 
+---
 
 # Documentation & Reports
-The documentation and reports and architectural diagrams are all in documents/ directory
+The documentation and reports and architectural diagrams are all in **documents/** directory
+
+---
 
 # Artifacts
-The scrreenshots and artifcats are in the artifacts are all in artifacts/ directory
+The scrreenshots and artifcats are in the artifacts are all in **artifacts/** directory

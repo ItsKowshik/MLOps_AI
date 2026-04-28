@@ -31,69 +31,6 @@
       "norm_label": "deploy()"
     },
     {
-      "label": "train.py",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L1",
-      "id": "experiments_scripts_train_py",
-      "community": 2,
-      "norm_label": "train.py"
-    },
-    {
-      "label": "SimpleCNN",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L32",
-      "id": "train_simplecnn",
-      "community": 2,
-      "norm_label": "simplecnn"
-    },
-    {
-      "label": ".__init__()",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L33",
-      "id": "train_simplecnn_init",
-      "community": 2,
-      "norm_label": ".__init__()"
-    },
-    {
-      "label": ".forward()",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L50",
-      "id": "train_simplecnn_forward",
-      "community": 2,
-      "norm_label": ".forward()"
-    },
-    {
-      "label": "calculate_metrics()",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L55",
-      "id": "train_calculate_metrics",
-      "community": 2,
-      "norm_label": "calculate_metrics()"
-    },
-    {
-      "label": "generate_artifacts()",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L62",
-      "id": "train_generate_artifacts",
-      "community": 2,
-      "norm_label": "generate_artifacts()"
-    },
-    {
-      "label": "train()",
-      "file_type": "code",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L95",
-      "id": "train_train",
-      "community": 2,
-      "norm_label": "train()"
-    },
-    {
       "label": "test_api_unit.py",
       "file_type": "code",
       "source_file": "tests/test_api_unit.py",
@@ -497,6 +434,69 @@
       "id": "app_app_py",
       "community": 12,
       "norm_label": "app.py"
+    },
+    {
+      "label": "train.py",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L1",
+      "id": "experiments_scripts_train_py",
+      "community": 2,
+      "norm_label": "train.py"
+    },
+    {
+      "label": "SimpleCNN",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L32",
+      "id": "train_simplecnn",
+      "community": 2,
+      "norm_label": "simplecnn"
+    },
+    {
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L33",
+      "id": "train_simplecnn_init",
+      "community": 2,
+      "norm_label": ".__init__()"
+    },
+    {
+      "label": ".forward()",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L50",
+      "id": "train_simplecnn_forward",
+      "community": 2,
+      "norm_label": ".forward()"
+    },
+    {
+      "label": "calculate_metrics()",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L55",
+      "id": "train_calculate_metrics",
+      "community": 2,
+      "norm_label": "calculate_metrics()"
+    },
+    {
+      "label": "generate_artifacts()",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L62",
+      "id": "train_generate_artifacts",
+      "community": 2,
+      "norm_label": "generate_artifacts()"
+    },
+    {
+      "label": "train()",
+      "file_type": "code",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L95",
+      "id": "train_train",
+      "community": 2,
+      "norm_label": "train()"
     }
   ],
   "links": [
@@ -510,114 +510,6 @@
       "_tgt": "deploy_deploy",
       "source": "deploy_py",
       "target": "deploy_deploy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_src": "experiments_scripts_train_py",
-      "_tgt": "train_simplecnn",
-      "source": "experiments_scripts_train_py",
-      "target": "train_simplecnn",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L55",
-      "weight": 1.0,
-      "_src": "experiments_scripts_train_py",
-      "_tgt": "train_calculate_metrics",
-      "source": "experiments_scripts_train_py",
-      "target": "train_calculate_metrics",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L62",
-      "weight": 1.0,
-      "_src": "experiments_scripts_train_py",
-      "_tgt": "train_generate_artifacts",
-      "source": "experiments_scripts_train_py",
-      "target": "train_generate_artifacts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L95",
-      "weight": 1.0,
-      "_src": "experiments_scripts_train_py",
-      "_tgt": "train_train",
-      "source": "experiments_scripts_train_py",
-      "target": "train_train",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L33",
-      "weight": 1.0,
-      "_src": "train_simplecnn",
-      "_tgt": "train_simplecnn_init",
-      "source": "train_simplecnn",
-      "target": "train_simplecnn_init",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L50",
-      "weight": 1.0,
-      "_src": "train_simplecnn",
-      "_tgt": "train_simplecnn_forward",
-      "source": "train_simplecnn",
-      "target": "train_simplecnn_forward",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L121",
-      "weight": 1.0,
-      "_src": "train_train",
-      "_tgt": "train_simplecnn",
-      "source": "train_simplecnn",
-      "target": "train_train",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L142",
-      "weight": 1.0,
-      "_src": "train_train",
-      "_tgt": "train_calculate_metrics",
-      "source": "train_calculate_metrics",
-      "target": "train_train",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "experiments/scripts/train.py",
-      "source_location": "L176",
-      "weight": 1.0,
-      "_src": "train_train",
-      "_tgt": "train_generate_artifacts",
-      "source": "train_generate_artifacts",
-      "target": "train_train",
       "confidence_score": 1.0
     },
     {
@@ -736,6 +628,18 @@
       "source_location": "L12",
       "weight": 1.0,
       "_src": "test_model_test_simple_cnn_initialization",
+      "_tgt": "train_simplecnn",
+      "source": "test_model_test_simple_cnn_initialization",
+      "target": "train_simplecnn"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_model.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "test_model_test_simple_cnn_initialization",
       "_tgt": "cnn_model_simplecnn",
       "source": "test_model_test_simple_cnn_initialization",
       "target": "cnn_model_simplecnn"
@@ -751,6 +655,18 @@
       "source": "test_model_test_simple_cnn_forward_pass",
       "target": "test_model_rationale_16",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_model.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_src": "test_model_test_simple_cnn_forward_pass",
+      "_tgt": "train_simplecnn",
+      "source": "test_model_test_simple_cnn_forward_pass",
+      "target": "train_simplecnn"
     },
     {
       "relation": "calls",
@@ -1086,6 +1002,114 @@
       "_tgt": "handler_defectdetectionhandler_postprocess",
       "source": "handler_defectdetectionhandler_postprocess",
       "target": "handler_rationale_43",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_src": "experiments_scripts_train_py",
+      "_tgt": "train_simplecnn",
+      "source": "experiments_scripts_train_py",
+      "target": "train_simplecnn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_src": "experiments_scripts_train_py",
+      "_tgt": "train_calculate_metrics",
+      "source": "experiments_scripts_train_py",
+      "target": "train_calculate_metrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_src": "experiments_scripts_train_py",
+      "_tgt": "train_generate_artifacts",
+      "source": "experiments_scripts_train_py",
+      "target": "train_generate_artifacts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_src": "experiments_scripts_train_py",
+      "_tgt": "train_train",
+      "source": "experiments_scripts_train_py",
+      "target": "train_train",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_src": "train_simplecnn",
+      "_tgt": "train_simplecnn_init",
+      "source": "train_simplecnn",
+      "target": "train_simplecnn_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_src": "train_simplecnn",
+      "_tgt": "train_simplecnn_forward",
+      "source": "train_simplecnn",
+      "target": "train_simplecnn_forward",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_src": "train_train",
+      "_tgt": "train_simplecnn",
+      "source": "train_simplecnn",
+      "target": "train_train",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_src": "train_train",
+      "_tgt": "train_calculate_metrics",
+      "source": "train_calculate_metrics",
+      "target": "train_train",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "experiments/scripts/train.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_src": "train_train",
+      "_tgt": "train_generate_artifacts",
+      "source": "train_generate_artifacts",
+      "target": "train_train",
       "confidence_score": 1.0
     }
   ],

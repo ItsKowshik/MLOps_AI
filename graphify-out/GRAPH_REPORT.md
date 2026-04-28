@@ -1,12 +1,12 @@
-# Graph Report - Pipeline_Project  (2026-04-26)
+# Graph Report - Pipeline_Project  (2026-04-28)
 
 ## Corpus Check
-- 14 files · ~6,864,290 words
+- 14 files · ~6,987,398 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 55 nodes · 49 edges · 10 communities detected
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.65)
+- 55 nodes · 51 edges · 10 communities detected
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -24,23 +24,25 @@
 ## God Nodes (most connected - your core abstractions)
 1. `SimpleCNN` - 7 edges
 2. `DefectDetectionHandler` - 6 edges
-3. `SimpleCNN` - 4 edges
-4. `train()` - 4 edges
-5. `test_simple_cnn_initialization()` - 3 edges
-6. `test_simple_cnn_forward_pass()` - 3 edges
+3. `SimpleCNN` - 6 edges
+4. `test_simple_cnn_initialization()` - 4 edges
+5. `test_simple_cnn_forward_pass()` - 4 edges
+6. `train()` - 4 edges
 7. `SimpleCNN` - 3 edges
-8. `calculate_metrics()` - 2 edges
-9. `generate_artifacts()` - 2 edges
-10. `test_predict_endpoint_rejects_non_image()` - 2 edges
+8. `test_predict_endpoint_rejects_non_image()` - 2 edges
+9. `test_e2e_live_api()` - 2 edges
+10. `test_fastapi_to_torchserve_integration()` - 2 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `test_simple_cnn_initialization()` --calls--> `SimpleCNN`  [INFERRED]
+  tests/test_model.py → experiments/scripts/train.py
+- `test_simple_cnn_forward_pass()` --calls--> `SimpleCNN`  [INFERRED]
+  tests/test_model.py → experiments/scripts/train.py
 - `Test if the model initializes without errors.` --uses--> `SimpleCNN`  [INFERRED]
   tests/test_model.py → api/models/cnn_model.py
 - `Test if the model accepts the correct input shape and outputs the correct tensor` --uses--> `SimpleCNN`  [INFERRED]
   tests/test_model.py → api/models/cnn_model.py
 - `test_simple_cnn_initialization()` --calls--> `SimpleCNN`  [INFERRED]
-  tests/test_model.py → api/models/cnn_model.py
-- `test_simple_cnn_forward_pass()` --calls--> `SimpleCNN`  [INFERRED]
   tests/test_model.py → api/models/cnn_model.py
 
 ## Communities
@@ -104,7 +106,15 @@ Nodes (2): preprocess_images(), Standardizes industrial images for the CNN model
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **Why does `SimpleCNN` connect `Community 2` to `Community 1`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `SimpleCNN` (e.g. with `Test if the model initializes without errors.` and `Test if the model accepts the correct input shape and outputs the correct tensor`) actually correct?**
   _`SimpleCNN` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `SimpleCNN` (e.g. with `test_simple_cnn_initialization()` and `test_simple_cnn_forward_pass()`) actually correct?**
+  _`SimpleCNN` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `test_simple_cnn_initialization()` (e.g. with `SimpleCNN` and `SimpleCNN`) actually correct?**
+  _`test_simple_cnn_initialization()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `test_simple_cnn_forward_pass()` (e.g. with `SimpleCNN` and `SimpleCNN`) actually correct?**
+  _`test_simple_cnn_forward_pass()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Test that the API rejects files that are not images.`, `End-to-End test hitting the live Docker cluster.     WARNING: Ensure 'docker com`, `Test that FastAPI correctly processes a successful TorchServe response.` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
