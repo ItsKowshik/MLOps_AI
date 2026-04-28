@@ -104,6 +104,7 @@ The system runs entirely via `docker-compose` on the following microservices:
 * **Prometheus (Port 9090):** Time-series metric scraper.
 * **Grafana (Port 3000):** Real-time observability dashboard.
 * **Alertmanager (Port 9093):** Proactive incident routing and SMTP notification engine.
+* **Alertmanager (Port 9090/rules):** Prometheus alertmanager rules
 
 
 ## Using the Application (Streamlit UI)
