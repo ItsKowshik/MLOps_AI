@@ -1,0 +1,34 @@
+groups:
+- name: ml_performance_alerts
+  rules:
+  - alert: HighInferenceLatency
+    # Fires if average latency > 500ms for 1 minute
+    expr: ts_inference_latency_microseconds > 500000
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "TorchServe Latency Spike"
+      description: "Inference latency is > 500ms for over 1 minute."
+
+  - alert: HighErrorVelocity
+    # Fires if the rate of 4xx/5xx errors on the predict endpoint > 0.1 per second
+    expr: sum(rate(http_requests_total{handler="/predict", status=~"4xx|5xx"}[1m])) > 0.1
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "High Error Velocity Detected"
+      description: "The rate of 4xx/5xx errors on the /predict endpoint has exceeded 0.1/s for 1 minute."
+
+  - alert: ServiceDown
+    expr: up == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Service {{ $labels.job }} is Down"
+      description: "Prometheus has been unable to scrape {{ $labels.job }} for more than 1 minute. The container may have crashed."
+
+
+  
