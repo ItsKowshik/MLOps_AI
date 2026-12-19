@@ -50,3 +50,5 @@ prometheus/data/
 *mar
 api/model_store/*
 !api/model_store/.gitkeep
+# Generated cache from the graphify code-graph tool
+graphify-out/cache/
